@@ -81,9 +81,6 @@
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-accent/40 text-brand-sand border border-brand-light/30 tracking-wide uppercase">
                     <i class="fa-solid fa-store text-xs"></i> Catálogo Oficial 2026
                 </span>
-                <button onclick="openFormModal()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-slate-900 transition shadow-sm cursor-pointer">
-                    <i class="fa-solid fa-plus text-xs"></i> Agregar Producto
-                </button>
             </div>
             
             <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white mb-2 font-serif-title">
@@ -100,6 +97,12 @@
                 <span class="flex items-center gap-1.5 bg-brand-accent/30 px-3 py-1.5 rounded-lg border border-brand-light/20">
                     <i class="fa-solid fa-tags text-amber-300"></i> Precios especiales por bulto
                 </span>
+                <a href="https://instagram.com/ab.shop.rp" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 bg-brand-accent/30 hover:bg-brand-accent/50 text-brand-sand px-3 py-1.5 rounded-lg border border-brand-light/20 transition">
+                    <i class="fa-brands fa-instagram text-pink-400 text-base"></i> @ab.shop.rp
+                </a>
+                <a href="mailto:ab.shop.rp@gmail.com" class="flex items-center gap-1.5 bg-brand-accent/30 hover:bg-brand-accent/50 text-brand-sand px-3 py-1.5 rounded-lg border border-brand-light/20 transition">
+                    <i class="fa-solid fa-envelope text-amber-200 text-base"></i> ab.shop.rp@gmail.com
+                </a>
             </div>
         </div>
     </header>
@@ -144,11 +147,6 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full">
         <div class="flex justify-between items-center mb-6 text-sm text-brand-sub flex-wrap gap-2">
             <span id="productCounter">Cargando catálogo...</span>
-            <div class="flex gap-3 text-xs text-brand-sub/80">
-                <button onclick="resetDefaultData()" class="hover:underline text-brand-accent font-medium">
-                    <i class="fa-solid fa-rotate-left"></i> Restablecer datos por defecto
-                </button>
-            </div>
         </div>
 
         <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
@@ -174,6 +172,17 @@
             <p class="text-sm text-brand-sand/80 max-w-md mx-auto">
                 Tu tienda de confianza con venta mayorista y minorista. Envíos garantizados y atención personalizada.
             </p>
+
+            <!-- Redes y Contacto en Footer -->
+            <div class="flex flex-wrap justify-center items-center gap-4 pt-2 text-xs text-brand-sand">
+                <a href="https://instagram.com/ab.shop.rp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 bg-brand-accent/30 hover:bg-brand-accent/60 rounded-full border border-brand-light/20 transition">
+                    <i class="fa-brands fa-instagram text-pink-400 text-sm"></i> Instagram: <span class="font-semibold text-white">ab.shop.rp</span>
+                </a>
+                <a href="mailto:ab.shop.rp@gmail.com" class="inline-flex items-center gap-2 px-3 py-1.5 bg-brand-accent/30 hover:bg-brand-accent/60 rounded-full border border-brand-light/20 transition">
+                    <i class="fa-solid fa-envelope text-amber-300 text-sm"></i> Email: <span class="font-semibold text-white">ab.shop.rp@gmail.com</span>
+                </a>
+            </div>
+
             <div class="pt-4 border-t border-brand-accent/20 text-xs text-brand-sand/60">
                 © 2026 ABSHOP. Todos los derechos reservados.
             </div>
@@ -190,11 +199,10 @@
             </button>
 
             <div class="sm:w-1/2 bg-brand-cream/50 flex flex-col items-center justify-center p-6 border-b sm:border-b-0 sm:border-r border-brand-sand relative min-h-[240px]">
-                <img id="modalImg" src="" alt="" class="max-h-56 sm:max-h-72 object-contain drop-shadow-md transition-transform duration-300" onerror="this.src='https://placehold.co/400x400/1b382b/ffffff?text=ABSHOP'">
+                <img id="modalImg" src="" alt="" class="max-h-56 sm:max-h-72 object-contain drop-shadow-md transition-transform duration-300">
                 <span id="modalCategory" class="absolute top-3 left-3 px-3 py-1 bg-brand-dark text-white text-[10px] uppercase font-bold tracking-wider rounded-md">
                     Categoría
                 </span>
-                <div id="modalThumbnails" class="flex items-center justify-center gap-2 mt-4 flex-wrap"></div>
             </div>
 
             <div class="sm:w-1/2 p-6 flex flex-col justify-between overflow-y-auto max-h-[60vh] sm:max-h-none no-scrollbar">
@@ -247,65 +255,17 @@
         </div>
     </div>
 
-    <!-- MODAL FORMULARIO: CREAR / EDITAR PRODUCTO -->
-    <div id="formModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 modal-backdrop modal-hidden bg-black/60 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'formModal')">
-        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden max-w-lg w-full modal-content border border-brand-sand relative p-6">
-            <button onclick="closeModal('formModal')" class="absolute top-4 right-4 text-brand-sub hover:text-brand-dark">
-                <i class="fa-solid fa-xmark text-xl"></i>
-            </button>
-
-            <h3 id="formModalTitle" class="text-xl font-bold text-brand-dark mb-4">Agregar Nuevo Producto</h3>
-
-            <form id="productForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
-                <input type="hidden" id="formId">
-
-                <div>
-                    <label class="block text-xs font-bold text-brand-sub uppercase mb-1">Nombre del producto *</label>
-                    <input type="text" id="formName" required class="w-full px-3 py-2 border border-brand-sand rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent">
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-brand-sub uppercase mb-1">Precio (ARS) *</label>
-                        <input type="number" id="formPrice" required min="0" class="w-full px-3 py-2 border border-brand-sand rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-brand-sub uppercase mb-1">Categoría *</label>
-                        <select id="formCategory" required class="w-full px-3 py-2 border border-brand-sand rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent">
-                            <option value="automotor">Automotor</option>
-                            <option value="juguetes">Juguetes</option>
-                            <option value="hogar">Hogar</option>
-                            <option value="indumentaria">Indumentaria</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-brand-sub uppercase mb-1">URL de la imagen</label>
-                    <input type="text" id="formImage" placeholder="https://..." class="w-full px-3 py-2 border border-brand-sand rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-brand-sub uppercase mb-1">Descripción</label>
-                    <textarea id="formDescription" rows="4" class="w-full px-3 py-2 border border-brand-sand rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent"></textarea>
-                </div>
-
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('formModal')" class="px-4 py-2 border border-brand-sand text-brand-sub text-xs font-semibold rounded-lg hover:bg-brand-sand/30">
-                        Cancelar
-                    </button>
-                    <button type="submit" class="px-4 py-2 bg-brand-dark text-white text-xs font-semibold rounded-lg hover:bg-brand-accent transition">
-                        Guardar Producto
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <!-- JAVASCRIPT -->
     <script>
         const WHATSAPP_ANDY = "5493512381832";
         const WHATSAPP_BENJAMIN = "5493512280064";
+
+        const categoryIcons = {
+            automotor: "fa-car",
+            juguetes: "fa-gamepad",
+            hogar: "fa-house",
+            indumentaria: "fa-shirt"
+        };
 
         const initialProducts = [
             {
@@ -314,9 +274,7 @@
                 price: 40000,
                 category: "automotor",
                 categoryLabel: "Automotor",
-                images: [
-                    "13aea5ff-bf19-468d-81c4-d91421c5d31a.jpeg"
-                ],
+                images: ["13aea5ff-bf19-468d-81c4-d91421c5d31a.jpeg"],
                 description: "Compresor portátil recargable con pantalla LCD digital, ajuste de presión automático en PSI y boquillas multiuso para auto, moto, bicicleta o pelotas."
             },
             {
@@ -325,9 +283,7 @@
                 price: 35500,
                 category: "juguetes",
                 categoryLabel: "Juguetes",
-                images: [
-                    "0457cd85-1b52-44ac-80fd-7482fc39deb1.jpeg"
-                ],
+                images: ["0457cd85-1b52-44ac-80fd-7482fc39deb1.jpeg"],
                 description: "Set completo de alfarería DIY con torno eléctrico a pilas, masa de arcilla moldear, herramientas de escultura y temperas de colores."
             },
             {
@@ -336,9 +292,7 @@
                 price: 28000,
                 category: "indumentaria",
                 categoryLabel: "Indumentaria",
-                images: [
-                    "9ee5349a-d334-44fd-a419-f291625958b0.jpeg"
-                ],
+                images: ["9ee5349a-d334-44fd-a419-f291625958b0.jpeg"],
                 description: "Campera y pantalón térmicos e impermeables con costuras selladas y reflectivos de seguridad, ideal para motociclistas o trabajo al aire libre."
             },
             {
@@ -347,62 +301,24 @@
                 price: 16500,
                 category: "hogar",
                 categoryLabel: "Hogar",
-                images: [
-                    "86e39f71-0f29-4dfc-9ab3-97f5382cb234.jpeg"
-                ],
+                images: ["86e39f71-0f29-4dfc-9ab3-97f5382cb234.jpeg"],
                 description: "✨⚘️ Mantel de Raso Estampado ✨🍴\n\n✅ Tela de raso con acabado brillante.\n✅ Diseño elegante con relieve estampado.\n✅ Suave al tacto y de excelente calidad.\n📏 Medidas: 1,45 m de ancho × 2,15 m de largo."
             }
         ];
 
-        let products = [];
+        let products = initialProducts;
         let currentCategory = 'all';
         let currentSearch = '';
 
-        function getProductImages(product) {
-            if (Array.isArray(product.images) && product.images.length > 0) {
-                return [product.images[0]].filter(Boolean);
-            }
-            if (product.image) {
-                return [product.image];
-            }
-            return ['https://placehold.co/400x400/1b382b/ffffff?text=ABSHOP'];
+        function createFallbackSvg(category) {
+            const iconClass = categoryIcons[category] || "fa-box";
+            const svgString = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none"><rect width="400" height="400" fill="#f8f6f0"/><rect x="40" y="40" width="320" height="320" rx="32" fill="#eae4d8"/><g transform="translate(150, 130)"><circle cx="50" cy="50" r="60" fill="#1b382b"/><text x="50" y="65" font-family="sans-serif" font-size="45" fill="#ffffff" text-anchor="middle">📦</text></g><text x="200" y="290" font-family="sans-serif" font-size="22" font-weight="bold" fill="#1b382b" text-anchor="middle">ABSHOP</text></svg>`;
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString);
         }
 
-        function sanitizeProductsList(list) {
-            return (Array.isArray(list) ? list : [])
-                .filter(p => p && p.name && p.name.trim().toLowerCase() !== "manteles brocados labrados")
-                .map(p => ({
-                    ...p,
-                    images: getProductImages(p)
-                }));
-        }
-
-        function loadProducts() {
-            const saved = localStorage.getItem('abshop_products_v2');
-            if (saved) {
-                try {
-                    const parsed = JSON.parse(saved);
-                    products = sanitizeProductsList(parsed);
-                    saveProducts();
-                } catch (e) {
-                    products = sanitizeProductsList(initialProducts);
-                }
-            } else {
-                products = sanitizeProductsList(initialProducts);
-                saveProducts();
-            }
-        }
-
-        function saveProducts() {
-            localStorage.setItem('abshop_products_v2', JSON.stringify(products));
-        }
-
-        function resetDefaultData() {
-            if (confirm("¿Estás seguro de restablecer el catálogo a los datos por defecto?")) {
-                products = sanitizeProductsList(initialProducts);
-                saveProducts();
-                renderProducts();
-            }
+        function handleImgError(imgElement, category) {
+            imgElement.onerror = null;
+            imgElement.src = createFallbackSvg(category);
         }
 
         function buildWhatsAppMessage(product) {
@@ -439,7 +355,7 @@
                 return matchesCat && matchesSearch;
             });
 
-            counter.textContent = `Mostrando ${filtered.length} de ${products.length} productos`;
+            counter.textContent = `Mostrando ${filtered.length} productos`;
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
@@ -449,24 +365,13 @@
 
             noResults.classList.add('hidden');
             grid.innerHTML = filtered.map(p => {
-                const imgs = getProductImages(p);
-                const mainImg = imgs[0];
+                const mainImg = p.images[0];
                 return `
                 <div class="bg-white rounded-2xl border border-brand-sand shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group cursor-pointer relative" onclick="openModal(${p.id})">
                     
-                    <!-- Acciones rápidas (Editar/Eliminar) -->
-                    <div class="absolute top-2 right-2 z-20 flex gap-1 bg-white/90 backdrop-blur rounded-lg p-1 border border-brand-sand/60 shadow-sm opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity" onclick="event.stopPropagation()">
-                        <button onclick="openFormModal(${p.id})" title="Editar producto" class="w-7 h-7 flex items-center justify-center text-xs text-brand-dark hover:bg-brand-sand/50 rounded">
-                            <i class="fa-solid fa-pen"></i>
-                        </button>
-                        <button onclick="deleteProduct(${p.id})" title="Eliminar producto" class="w-7 h-7 flex items-center justify-center text-xs text-rose-600 hover:bg-rose-50 rounded">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-
                     <div class="relative bg-brand-cream/40 p-4 h-48 flex items-center justify-center overflow-hidden border-b border-brand-sand/50">
-                        <img src="${mainImg}" alt="${p.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300 drop-shadow-sm" onerror="this.src='https://placehold.co/400x400/1b382b/ffffff?text=ABSHOP'">
-                        <span class="absolute top-2 left-2 px-2.5 py-0.5 bg-brand-dark/90 text-white text-[10px] uppercase font-semibold tracking-wider rounded-md backdrop-blur">
+                        <img src="${mainImg}" alt="${p.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300 drop-shadow-sm" onerror="handleImgError(this, '${p.category}')">
+                        <span class="absolute top-2 left-2 px-2.5 py-0.5 bg-brand-dark/90 text-white text-[10px] uppercase font-semibold tracking-wider rounded-md backdrop-blur shadow-sm">
                             ${p.categoryLabel || getCategoryLabel(p.category)}
                         </span>
                     </div>
@@ -479,11 +384,11 @@
                                 ${(p.description || '').replace(/\n/g, ' ')}
                             </p>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-brand-sand/60 flex items-center justify-between">
+                        <div class="mt-4 pt-3 border-t border-brand-sand/60 flex items-center justify-between gap-2">
                             <span class="text-lg font-extrabold text-brand-dark">${formatPrice(p.price)}</span>
-                            <span class="text-xs font-semibold text-brand-accent flex items-center gap-1 group-hover:translate-x-1 transition">
-                                Detalle <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </span>
+                            <button class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-dark text-white text-xs font-semibold rounded-lg group-hover:bg-brand-accent transition shadow-sm">
+                                Ver más <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -494,12 +399,10 @@
             const product = products.find(p => p.id === productId);
             if (!product) return;
 
-            const imgs = getProductImages(product);
-            const thumbsContainer = document.getElementById('modalThumbnails');
-            thumbsContainer.innerHTML = '';
+            const modalImg = document.getElementById('modalImg');
+            modalImg.src = product.images[0];
+            modalImg.onerror = () => handleImgError(modalImg, product.category);
 
-            document.getElementById('modalImg').src = imgs[0];
-            document.getElementById('modalImg').alt = product.name;
             document.getElementById('modalCategory').textContent = product.categoryLabel || getCategoryLabel(product.category);
             document.getElementById('modalTitle').textContent = product.name;
             document.getElementById('modalPrice').textContent = formatPrice(product.price);
@@ -512,82 +415,6 @@
             const modal = document.getElementById('productModal');
             modal.classList.remove('modal-hidden');
             document.body.style.overflow = 'hidden';
-        }
-
-        function openFormModal(productId = null) {
-            const modalTitle = document.getElementById('formModalTitle');
-            const form = document.getElementById('productForm');
-
-            if (productId) {
-                const product = products.find(p => p.id === productId);
-                if (!product) return;
-                
-                modalTitle.textContent = "Editar Producto";
-                document.getElementById('formId').value = product.id;
-                document.getElementById('formName').value = product.name;
-                document.getElementById('formPrice').value = product.price;
-                document.getElementById('formCategory').value = product.category;
-                document.getElementById('formImage').value = getProductImages(product)[0] || '';
-                document.getElementById('formDescription').value = product.description || '';
-            } else {
-                modalTitle.textContent = "Agregar Nuevo Producto";
-                form.reset();
-                document.getElementById('formId').value = '';
-            }
-
-            const modal = document.getElementById('formModal');
-            modal.classList.remove('modal-hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            
-            const id = document.getElementById('formId').value;
-            const name = document.getElementById('formName').value.trim();
-            const price = parseFloat(document.getElementById('formPrice').value);
-            const category = document.getElementById('formCategory').value;
-            const singleImage = document.getElementById('formImage').value.trim();
-            const imagesList = singleImage ? [singleImage] : [];
-            const description = document.getElementById('formDescription').value.trim();
-
-            if (id) {
-                const index = products.findIndex(p => p.id === parseInt(id));
-                if (index !== -1) {
-                    products[index] = {
-                        ...products[index],
-                        name,
-                        price,
-                        category,
-                        categoryLabel: getCategoryLabel(category),
-                        images: imagesList,
-                        description
-                    };
-                }
-            } else {
-                const newProduct = {
-                    id: Date.now(),
-                    name,
-                    price,
-                    category,
-                    categoryLabel: getCategoryLabel(category),
-                    images: imagesList,
-                    description
-                };
-                products.unshift(newProduct);
-            }
-
-            saveProducts();
-            renderProducts();
-            closeModal('formModal');
-        }
-
-        function deleteProduct(productId) {
-            if (confirm("¿Estás seguro de eliminar este producto?")) {
-                products = products.filter(p => p.id !== productId);
-                saveProducts();
-                renderProducts();
-            }
         }
 
         function closeModal(modalId) {
@@ -621,7 +448,6 @@
 
         // EVENT LISTENERS
         document.addEventListener('DOMContentLoaded', () => {
-            loadProducts();
             renderProducts();
 
             // Filtros de categoría
