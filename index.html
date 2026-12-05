@@ -1,10 +1,9 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ABSHOP – Catálogo Digital Mayorista</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -14,12 +13,7 @@
                         brand: {
                             dark: '#1b382b',
                             accent: '#2d5a43',
-                            light: '#42785b',
-                            cream: '#f8f6f0',
-                            card: '#ffffff',
-                            sand: '#eae4d9',
-                            text: '#222222',
-                            sub: '#666666'
+                            light: '#42785b'
                         }
                     },
                     fontFamily: {
@@ -29,716 +23,497 @@
             }
         }
     </script>
-    <!-- Google Fonts & Font Awesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-[#f4f1ea] text-brand-text font-sans antialiased min-h-screen flex flex-col pb-24">
+<body class="bg-[#f0f4f1] text-slate-800 font-sans antialiased min-h-screen flex flex-col pb-24">
 
-    <!-- Banner / Logo de la Empresa Superior -->
-    <div class="bg-brand-dark border-b border-brand-accent/40 py-4 px-4 text-center">
-        <div class="max-w-7xl mx-auto flex flex-col items-center justify-center gap-2">
-            <img id="companyLogo" src="logo-empresa.png" alt="ABSHOP Empresa" class="h-16 md:h-20 object-contain rounded-xl shadow-md" onerror="this.onerror=null; this.src='https://placehold.co/600x180/1b382b/ffffff?text=ABSHOP+EMPRESA';">
+    <!-- Notificación Toast al copiar -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 transition-all duration-300 opacity-0 pointer-events-none -translate-y-4">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+        <span id="toastMsg" class="text-xs font-bold tracking-wide">Copiado al portapapeles</span>
+    </div>
+
+    <!-- Banner Superior -->
+    <div class="bg-brand-dark py-2 px-4 text-center border-b border-emerald-800/40">
+        <div class="max-w-7xl mx-auto flex items-center justify-center">
+            <img src="logo-empresa.png" alt="ABSHOP" class="h-7 object-contain rounded" onerror="this.onerror=null; this.src='https://placehold.co/320x60/1b382b/ffffff?text=ABSHOP';">
         </div>
     </div>
 
-    <!-- Header Navigation -->
-    <header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md text-white shadow-md border-b border-brand-accent/30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
-            <!-- Logo & Brand Name -->
-            <div class="flex items-center gap-3">
-                <img id="brandLogoImg" src="logo-abshop.png" alt="Logo ABSHOP" class="w-10 h-10 rounded-xl object-cover bg-white/10 border border-white/20 shadow-inner" onerror="this.onerror=null; this.src='https://placehold.co/120x120/2d5a43/ffffff?text=AB';">
-                <div>
-                    <h1 class="text-xl font-black tracking-tight leading-none text-white">ABSHOP</h1>
-                    <p class="text-[10px] text-brand-cream/80 uppercase font-semibold tracking-wider mt-0.5">Catálogo Digital</p>
-                </div>
+    <!-- Header Centrado -->
+    <header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md text-white shadow-lg border-b border-emerald-700/30">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col items-center justify-center gap-2 text-center">
+            <div class="flex flex-col items-center justify-center gap-1">
+                <img src="IMG_3826.jpeg" alt="Logo ABSHOP" class="w-10 h-10 rounded-xl object-cover bg-emerald-900 border border-emerald-400/40 shadow" onerror="this.onerror=null; this.src='https://placehold.co/100x100/1b382b/ffffff?text=AB';">
+                <h1 class="text-xl font-black tracking-tight leading-none text-white">ABSHOP</h1>
+                <p class="text-[8px] text-emerald-300 uppercase font-bold tracking-widest">Catálogo Mayorista</p>
             </div>
 
-            <!-- Header Actions -->
-            <div class="flex items-center gap-2">
-                <button onclick="toggleCartDrawer()" class="relative bg-emerald-600 hover:bg-emerald-500 text-white p-2.5 rounded-xl transition flex items-center justify-center shadow-lg">
-                    <i class="fa-solid fa-cart-shopping text-base"></i>
-                    <span id="headerCartCount" class="absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-brand-dark shadow">0</span>
+            <!-- Botones IG y Mail en estilo neutro, uno al lado del otro y compactos -->
+            <div class="flex flex-row items-center justify-center gap-2 flex-wrap">
+                <a href="https://instagram.com/ab.shop.rp" target="_blank" rel="noopener noreferrer"
+                   class="py-1.5 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white transition flex items-center gap-1.5 text-[11px] font-medium active:scale-95">
+                    <i class="fa-brands fa-instagram text-xs"></i>
+                    <span>ab.shop.rp</span>
+                </a>
+
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ab.shop.rp@gmail.com&su=Consulta%20desde%20Cat%C3%A1logo%20ABSHOP" target="_blank" rel="noopener noreferrer"
+                   class="py-1.5 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white transition flex items-center gap-1.5 text-[11px] font-medium active:scale-95">
+                    <i class="fa-solid fa-envelope text-xs"></i>
+                    <span>ab.shop.rp@gmail.com</span>
+                </a>
+
+                <button onclick="toggleCartDrawer()" aria-label="Abrir carrito"
+                        class="relative w-8 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center justify-center shadow active:scale-95">
+                    <i class="fa-solid fa-cart-shopping text-xs"></i>
+                    <span id="headerCartCount" class="absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-brand-dark">0</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Main Content Container -->
+    <!-- Contenido Principal -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
 
-        <!-- Search & Filter Controls -->
-        <section class="mb-6 space-y-4">
-            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-                <!-- Search Box -->
-                <div class="relative flex-grow">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-sub text-sm"></i>
-                    <input type="text" id="searchInput" placeholder="Buscar por producto, descripción..." 
-                           class="w-full pl-10 pr-10 py-3 bg-white border border-brand-sand rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent/50 focus:border-brand-accent shadow-sm placeholder:text-brand-sub/60 transition">
-                    <button id="clearSearch" onclick="clearSearchInput()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-brand-sub hover:text-brand-text">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
+        <!-- Buscador y Categorías -->
+        <section class="mb-6 space-y-3">
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="text" id="searchInput" placeholder="Buscar productos..."
+                       class="w-full pl-11 pr-10 py-3 bg-white border border-slate-200 rounded-2xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600/40 focus:border-emerald-600 shadow-sm placeholder:text-slate-400 transition">
+                <button id="clearSearch" onclick="clearSearchInput()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
 
-            <!-- Categories Pills -->
-            <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none" id="categoryContainer">
-                <!-- Injected via JavaScript -->
-            </div>
+            <div class="flex items-center gap-2 overflow-x-auto pb-1" id="categoryContainer"></div>
         </section>
 
-        <!-- Product Counter Header -->
+        <!-- Contador -->
         <div class="flex items-center justify-between mb-4 px-1">
-            <span id="productCounter" class="text-xs font-semibold text-brand-sub uppercase tracking-wider">Cargando productos...</span>
+            <span id="productCounter" class="text-xs font-bold text-slate-500 uppercase tracking-wider">Cargando productos...</span>
         </div>
 
-        <!-- Products Grid -->
-        <section id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-            <!-- Product Cards Injected via JS -->
-        </section>
+        <!-- Grilla de Productos -->
+        <section id="productsGrid" class="grid grid-cols-1 gap-3.5 max-w-2xl mx-auto"></section>
 
-        <!-- No Results Empty State -->
-        <div id="noResults" class="hidden text-center py-16 px-4 bg-white/60 rounded-3xl border border-brand-sand/60 my-6">
-            <div class="w-16 h-16 bg-brand-sand/50 text-brand-sub rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl">
-                <i class="fa-solid fa-box-open"></i>
-            </div>
-            <h3 class="text-base font-bold text-brand-text">No se encontraron productos</h3>
-            <p class="text-xs text-brand-sub mt-1 max-w-sm mx-auto">Intenta cambiando el filtro de búsqueda.</p>
-            <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-brand-dark text-white rounded-xl text-xs font-semibold hover:bg-brand-accent transition">
+        <!-- Sin resultados -->
+        <div id="noResults" class="hidden text-center py-14 bg-white rounded-2xl border border-slate-200 mt-4">
+            <i class="fa-solid fa-box-open text-3xl text-slate-300 mb-2"></i>
+            <p class="text-sm font-bold text-slate-600">No se encontraron productos</p>
+            <button onclick="resetFilters()" class="mt-3 px-4 py-2 bg-brand-dark text-white text-xs font-bold rounded-xl hover:bg-emerald-800 transition">
                 Ver todos los productos
             </button>
         </div>
     </main>
 
-    <!-- Floating Cart Bar -->
-    <div id="floatingCartBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md bg-brand-dark text-white rounded-2xl p-3 shadow-2xl border border-white/20 flex items-center justify-between gap-3 transform translate-y-32 transition-transform duration-300">
-        <div class="flex items-center gap-3 pl-2">
-            <div class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-600 text-white font-bold text-sm">
-                <i class="fa-solid fa-bag-shopping"></i>
-                <span id="floatCartBadge" class="absolute -top-1 -right-1 bg-rose-500 text-white text-[9px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span>
-            </div>
+    <!-- Botón Flotante del Carrito -->
+    <button onclick="toggleCartDrawer()" id="floatingCartBtn"
+            class="fixed bottom-5 right-5 z-30 bg-brand-dark hover:bg-emerald-800 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 border border-emerald-500/30 transition active:scale-95">
+        <i class="fa-solid fa-cart-shopping text-sm"></i>
+        <span class="text-xs font-extrabold">Pedido</span>
+        <span id="floatingCartBadge" class="bg-emerald-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">0</span>
+    </button>
+
+    <!-- Backdrop Carrito -->
+    <div id="cartBackdrop" onclick="toggleCartDrawer()" class="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <!-- Drawer Lateral del Carrito -->
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-4 bg-brand-dark text-white flex items-center justify-between">
             <div>
-                <p class="text-[10px] text-brand-cream/70 uppercase font-semibold tracking-wider">Total estimado</p>
-                <p id="floatCartTotal" class="text-base font-extrabold text-white leading-none">$0</p>
+                <h2 class="text-base font-black tracking-tight">Tu Pedido Mayorista</h2>
+                <p id="drawerCartCount" class="text-[11px] text-emerald-300 font-semibold">0 productos</p>
             </div>
+            <button onclick="toggleCartDrawer()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
-        <button onclick="toggleCartDrawer()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-sm">
-            <span>Ver Carrito</span>
-            <i class="fa-solid fa-chevron-right text-[10px]"></i>
-        </button>
-    </div>
 
-    <!-- Cart Drawer (Barra Lateral del Carrito) -->
-    <div id="cartDrawer" class="fixed inset-0 z-50 pointer-events-none transition-opacity duration-300 opacity-0">
-        <!-- Backdrop -->
-        <div id="cartBackdrop" onclick="toggleCartDrawer()" class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"></div>
-        
-        <!-- Drawer Panel -->
-        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 pointer-events-auto">
-            <!-- Header -->
-            <div class="p-4 bg-brand-dark text-white flex items-center justify-between border-b border-brand-accent">
-                <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-cart-shopping text-emerald-400"></i>
-                    <h2 class="font-bold text-base">Tu Carrito de Pedido</h2>
-                </div>
-                <button onclick="toggleCartDrawer()" class="w-8 h-8 flex items-center justify-center text-brand-cream/80 hover:text-white rounded-lg hover:bg-white/10 transition">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
+        <div class="p-4 flex-grow overflow-y-auto space-y-4">
+            <!-- Carrito Vacío -->
+            <div id="cartEmptyState" class="text-center py-12">
+                <i class="fa-solid fa-cart-plus text-3xl text-slate-300 mb-2"></i>
+                <p class="text-sm font-bold text-slate-600">Tu carrito está vacío</p>
+                <p class="text-xs text-slate-400 mt-1">Agregá productos desde el catálogo para armar tu pedido.</p>
             </div>
 
-            <!-- Items List -->
-            <div id="cartItemsContainer" class="flex-grow overflow-y-auto p-4 space-y-3">
-                <!-- Cart items injected via JS -->
-            </div>
+            <!-- Items del Carrito -->
+            <div id="cartItemsList" class="hidden space-y-2.5"></div>
 
-            <!-- Payment Method Selection & Checkout Options -->
-            <div class="p-4 bg-brand-cream/60 border-t border-brand-sand space-y-3">
-                <!-- Select Método de Pago -->
-                <div class="bg-white p-3 rounded-xl border border-brand-sand/80 shadow-sm space-y-2">
-                    <label class="block text-xs font-bold text-brand-text flex items-center justify-between">
-                        <span><i class="fa-solid fa-wallet text-brand-accent mr-1.5"></i> Método de Pago:</span>
-                    </label>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="setPaymentMethod('transferencia')" id="payBtnTransfer" class="py-2 px-2 text-xs font-semibold rounded-lg border text-center transition flex items-center justify-center gap-1.5 bg-brand-dark text-white border-brand-dark">
-                            <i class="fa-solid fa-building-columns"></i>
-                            <span>Transferencia / Alias</span>
-                        </button>
-                        <button type="button" onclick="setPaymentMethod('efectivo')" id="payBtnCash" class="py-2 px-2 text-xs font-semibold rounded-lg border text-center transition flex items-center justify-center gap-1.5 bg-white text-brand-sub border-brand-sand hover:bg-brand-cream/60">
-                            <i class="fa-solid fa-money-bill-wave"></i>
-                            <span>Efectivo</span>
+            <!-- Método de Pago -->
+            <div id="paymentSection" class="hidden space-y-3 pt-3 border-t border-slate-200">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Método de pago</p>
+
+                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition">
+                    <input type="radio" name="paymentMethod" value="transfer" checked onchange="handlePaymentChange()" class="accent-emerald-700">
+                    <span class="text-xs font-bold text-slate-700">Transferencia bancaria / Billetera</span>
+                </label>
+
+                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition">
+                    <input type="radio" name="paymentMethod" value="cash" onchange="handlePaymentChange()" class="accent-emerald-700">
+                    <span class="text-xs font-bold text-slate-700">Efectivo</span>
+                </label>
+
+                <!-- Datos de Transferencia (sin caja de ahorro, Alias y CBU bien visibles) -->
+                <div id="bankDetailsBox" class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-3">
+                    <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-xl border border-emerald-200/80">
+                        <div>
+                            <span class="text-[10px] uppercase font-extrabold text-emerald-700 tracking-wider block">Alias</span>
+                            <span id="aliasText" class="text-lg font-black text-slate-900 tracking-tight">ABSHOP.</span>
+                        </div>
+                        <button type="button" onclick="copyText('ABSHOP.', 'Alias copiado')" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition active:scale-95">
+                            Copiar
                         </button>
                     </div>
 
-                    <!-- Datos para Transferencia / Mercado Pago -->
-                    <div id="transferDetailsBox" class="bg-gradient-to-b from-amber-50 to-orange-50 p-3.5 rounded-2xl border-2 border-amber-200/80 space-y-3 mt-2 shadow-sm">
-                        <div class="text-[11px] font-bold text-amber-900 uppercase tracking-wide flex items-center justify-between border-b border-amber-200/60 pb-1.5">
-                            <span><i class="fa-solid fa-piggy-bank mr-1 text-amber-600"></i> Datos de Transferencia</span>
-                            <span class="text-[10px] font-normal text-amber-700">Toca para copiar</span>
+                    <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-xl border border-emerald-200/80">
+                        <div class="min-w-0">
+                            <span class="text-[10px] uppercase font-extrabold text-emerald-700 tracking-wider block">CBU / CVU</span>
+                            <span id="cbuText" class="text-sm font-mono font-bold text-slate-900 break-all">4530000800017849201482</span>
                         </div>
-
-                        <!-- ALIAS Destacado -->
-                        <div onclick="copyAlias()" class="bg-white hover:bg-amber-100/50 p-2.5 rounded-xl border-2 border-emerald-500/30 cursor-pointer transition flex items-center justify-between group shadow-sm active:scale-[0.98]">
-                            <div>
-                                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">ALIAS DE PAGO</span>
-                                <span id="aliasTextDisplay" class="font-mono font-black text-xl text-emerald-950 tracking-wider">ABSHOP.</span>
-                            </div>
-                            <div class="flex items-center gap-1.5 bg-emerald-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow-sm group-hover:bg-emerald-700 transition">
-                                <i class="fa-regular fa-copy"></i>
-                                <span>Copiar</span>
-                            </div>
-                        </div>
-
-                        <!-- CBU Destacado -->
-                        <div onclick="copyCBU()" class="bg-white hover:bg-amber-100/50 p-2.5 rounded-xl border border-amber-200 cursor-pointer transition flex items-center justify-between group shadow-sm active:scale-[0.98]">
-                            <div class="min-w-0 flex-grow pr-2">
-                                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-amber-800">CBU / CVU</span>
-                                <span id="cbuTextDisplay" class="font-mono font-extrabold text-sm sm:text-base text-brand-dark tracking-wide break-all">4530000800014980598503</span>
-                            </div>
-                            <div class="flex items-center gap-1.5 bg-brand-dark text-white font-bold text-xs px-2.5 py-1.5 rounded-lg shadow-sm group-hover:bg-brand-accent transition flex-shrink-0">
-                                <i class="fa-regular fa-copy"></i>
-                                <span>Copiar</span>
-                            </div>
-                        </div>
-
-                        <!-- Info Titular -->
-                        <div class="pt-1 text-[11px] text-brand-text/90 space-y-1 bg-white/60 p-2.5 rounded-xl border border-amber-100">
-                            <div class="flex items-center justify-between">
-                                <span class="text-brand-sub font-medium">Entidad / Banco:</span>
-                                <span class="font-black text-orange-600 bg-orange-100/80 px-2 py-0.5 rounded text-[11px]">Naranja X</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <span class="text-brand-sub font-medium">Titular:</span>
-                                <span class="font-bold text-brand-dark">Andy David Rivero</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <span class="text-brand-sub font-medium">CUIL:</span>
-                                <span class="font-semibold font-mono text-brand-dark">20434517312</span>
-                            </div>
-                        </div>
+                        <button type="button" onclick="copyText('4530000800017849201482', 'CBU / CVU copiado')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition active:scale-95 flex-shrink-0">
+                            Copiar
+                        </button>
                     </div>
-                </div>
-
-                <!-- Total -->
-                <div class="flex items-center justify-between text-sm font-bold text-brand-text px-1 pt-1">
-                    <span>Total del Pedido:</span>
-                    <span id="cartDrawerTotal" class="text-xl font-black text-brand-dark">$0</span>
-                </div>
-
-                <p class="text-[11px] text-brand-sub text-center">Selecciona con quién deseas realizar la consulta o pedido por WhatsApp:</p>
-
-                <div class="grid grid-cols-2 gap-2">
-                    <a id="btnWhatsappAndy" href="#" target="_blank" onclick="prepareWhatsAppLink('Andy', event)" class="py-3 px-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-sm">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>Pedir a Andy</span>
-                    </a>
-                    <a id="btnWhatsappBenjamin" href="#" target="_blank" onclick="prepareWhatsAppLink('Benjamín', event)" class="py-3 px-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-sm">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>Pedir a Benjamín</span>
-                    </a>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Product Detail Modal -->
-    <div id="productModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm hidden" onclick="closeModal(event)">
-        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-brand-sand flex flex-col max-h-[90vh]" onclick="event.stopPropagation()">
-            <!-- Image & Close Button -->
-            <div class="relative bg-brand-cream/40 p-6 flex items-center justify-center min-h-[220px] max-h-[300px] border-b border-brand-sand/50">
-                <button onclick="closeModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-brand-text flex items-center justify-center transition shadow-sm z-10">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-                <img id="modalImage" src="" alt="" class="max-h-56 max-w-full object-contain drop-shadow-md" onerror="this.src='https://placehold.co/400x400/1b382b/ffffff?text=ABSHOP'">
+        <!-- Footer del Carrito -->
+        <div id="cartFooter" class="hidden p-4 border-t border-slate-200 bg-slate-50 space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500 uppercase">Total estimado</span>
+                <span id="cartTotal" class="text-xl font-black text-emerald-700">$0</span>
             </div>
-
-            <!-- Details -->
-            <div class="p-6 overflow-y-auto space-y-4 flex-grow">
-                <div>
-                    <span id="modalCategory" class="px-2.5 py-0.5 bg-brand-dark/10 text-brand-dark text-[10px] uppercase font-bold tracking-wider rounded-md inline-block mb-2">Categoría</span>
-                    <h2 id="modalTitle" class="text-xl font-extrabold text-brand-text leading-tight">Título del Producto</h2>
-                    <p id="modalPrice" class="text-2xl font-black text-brand-dark mt-2">$0</p>
-                </div>
-
-                <div class="border-t border-brand-sand/60 pt-3">
-                    <h4 class="text-xs font-bold text-brand-sub uppercase tracking-wider mb-1">Descripción</h4>
-                    <p id="modalDescription" class="text-xs text-brand-text/80 whitespace-pre-line leading-relaxed">Sin descripción.</p>
-                </div>
-
-                <!-- Quantity and Add inside modal -->
-                <div class="pt-2 flex items-center gap-2">
-                    <div class="flex items-center border border-brand-sand rounded-xl bg-brand-cream/40 h-10 px-2">
-                        <button onclick="updateModalQty(-1)" class="w-8 h-full flex items-center justify-center text-sm font-bold text-brand-dark">-</button>
-                        <input type="text" id="modalQtyInput" value="1" readonly class="w-8 text-center text-xs font-bold bg-transparent text-brand-text">
-                        <button onclick="updateModalQty(1)" class="w-8 h-full flex items-center justify-center text-sm font-bold text-brand-dark">+</button>
-                    </div>
-                    <button id="modalAddBtn" onclick="addModalToCart()" class="flex-grow py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-md">
-                        <i class="fa-solid fa-cart-plus"></i>
-                        <span>Agregar al Carrito</span>
-                    </button>
-                </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <a id="btnWhatsappAndy" href="#" target="_blank" rel="noopener noreferrer"
+                   class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold text-center transition flex items-center justify-center gap-1.5 shadow">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Enviar a Andy</span>
+                </a>
+                <a id="btnWhatsappBenja" href="#" target="_blank" rel="noopener noreferrer"
+                   class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold text-center transition flex items-center justify-center gap-1.5 shadow">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Enviar a Benja</span>
+                </a>
             </div>
         </div>
-    </div>
+    </aside>
 
-    <!-- Application Script -->
     <script>
+        // Precios mayoristas de Andy (actualizar cada "price" con el valor correspondiente)
         const initialProducts = [
             {
                 id: 1,
-                name: "Compresor de aire portátil digital para vehículo 12v portátil auto bicicleta pelota moto bomba de inflado",
-                price: 25000,
-                category: "tecnologia",
-                categoryLabel: "Tecnología / Autos",
-                image: "13aea5ff-bf19-468d-81c4-d91421c5d31a.jpeg",
-                description: "Ideal para llevar en el auto. Inflador digital de alta velocidad para ruedas de autos, motos, bicicletas y pelotas."
+                name: "Torno de cerámica",
+                category: "Taller",
+                price: 0, // TODO: Precio de Andy
+                description: "Torno eléctrico para modelado y alfarería con control de velocidad.",
+                image: "https://html-pyshwvyr3-abshop1.vercel.app/0457cd85-1b52-44ac-80fd-7482fc39deb1.jpeg"
             },
             {
                 id: 2,
-                name: "Torno de cerámica eléctrico infantil con accesorios masa para moldear escultura juego interactivo manualidades",
-                price: 18000,
-                category: "juguetes",
-                categoryLabel: "Juguetes / Niños",
-                image: "0457cd85-1b52-44ac-80fd-7482fc39deb1.jpeg",
-                description: "Juego didáctico y creativo para niños. Incluye torno giratorio, arcilla y pinturas para crear vasijas y figuras."
+                name: "Compresor de aire",
+                category: "Herramientas",
+                price: 0, // TODO: Precio de Andy
+                description: "Compresor portátil de uso general, ideal para taller, inflado y pintado.",
+                image: "https://html-pyshwvyr3-abshop1.vercel.app/13aea5ff-bf19-468d-81c4-d91421c5d31a.jpeg"
             },
             {
                 id: 3,
-                name: "Conjunto impermeable para lluvia moto piloto campera y pantalón reforzado alta visibilidad",
-                price: 32000,
-                category: "indumentaria",
-                categoryLabel: "Indumentaria",
-                image: "https://html-ten-gray-17.vercel.app/9ee5349a-d334-44fd-a419-f291625958b0.jpeg",
-                description: "Equipo impermeable de campera + pantalón. 100% resistente al agua, ideal para motociclistas o trabajo a la intemperie."
+                name: "Conjunto impermeable",
+                category: "Indumentaria",
+                price: 0, // TODO: Precio de Andy
+                description: "Campera y pantalón impermeables livianos para días de lluvia y trabajo.",
+                image: "https://html-ten-gray-17.vercel.app/9ee5349a-d334-44fd-a419-f291625958b0.jpeg"
             },
             {
                 id: 4,
-                name: "Mantel de Raso Estampado 1.40 x 2.00 Mts Elegante Lavable Varios Diseños",
-                price: 9500,
-                category: "hogar",
-                categoryLabel: "Hogar / Accesorios",
-                image: "https://html-ten-gray-17.vercel.app/86e39f71-0f29-4dfc-9ab3-97f5382cb234.jpeg",
-                description: "Mantel de fina terminación en raso. Tamaño 1.40 x 2.00m, lavable de fácil cuidado para vestir tu mesa."
+                name: "Mantel de raso",
+                category: "Hogar y Eventos",
+                price: 0, // TODO: Precio de Andy
+                description: "Mantel de raso con caída elegante y brillo suave para mesas y eventos.",
+                image: "https://html-ten-gray-17.vercel.app/86e39f71-0f29-4dfc-9ab3-97f5382cb234.jpeg"
             }
         ];
 
-        let products = [...initialProducts];
-        let cart = {}; 
-        let selectedQuantities = {}; 
-        let currentCategory = 'all';
-        let currentSearch = '';
-        let selectedPaymentMethod = 'transferencia'; // Default payment method
-
+        // Números de WhatsApp reales (formato internacional sin + ni espacios)
         const phoneNumbers = {
-            'Andy': '5493512381832', 
-            'Benjamín': '5493512280064'
+            andy: "5493512381832",
+            benja: "5493512280064"
         };
 
-        window.onload = function() {
-            renderCategoryPills();
-            renderProducts();
-            updateCartUI();
+        let cart = [];
+        let selectedCategory = "Todos";
+        let searchQuery = "";
 
-            const searchInput = document.getElementById('searchInput');
-            if (searchInput) {
-                searchInput.addEventListener('input', (e) => {
-                    currentSearch = e.target.value.trim();
-                    document.getElementById('clearSearch').classList.toggle('hidden', currentSearch === '');
-                    renderProducts();
-                });
-            }
-        };
-
-        function setPaymentMethod(method) {
-            selectedPaymentMethod = method;
-            const btnTransfer = document.getElementById('payBtnTransfer');
-            const btnCash = document.getElementById('payBtnCash');
-            const detailsBox = document.getElementById('transferDetailsBox');
-
-            if (method === 'transferencia') {
-                btnTransfer.className = 'py-2 px-2 text-xs font-semibold rounded-lg border text-center transition flex items-center justify-center gap-1.5 bg-brand-dark text-white border-brand-dark';
-                btnCash.className = 'py-2 px-2 text-xs font-semibold rounded-lg border text-center transition flex items-center justify-center gap-1.5 bg-white text-brand-sub border-brand-sand hover:bg-brand-cream/60';
-                detailsBox.classList.remove('hidden');
-            } else {
-                btnCash.className = 'py-2 px-2 text-xs font-semibold rounded-lg border text-center transition flex items-center justify-center gap-1.5 bg-brand-dark text-white border-brand-dark';
-                btnTransfer.className = 'py-2 px-2 text-xs font-semibold rounded-lg border text-center transition flex items-center justify-center gap-1.5 bg-white text-brand-sub border-brand-sand hover:bg-brand-cream/60';
-                detailsBox.classList.add('hidden');
-            }
-        }
-
-        function copyAlias() {
-            navigator.clipboard.writeText("ABSHOP.").then(() => {
-                showCopyToast("¡Alias ABSHOP. copiado con éxito!");
-            }).catch(() => {
-                showCopyToast("Alias: ABSHOP.");
-            });
-        }
-
-        function copyCBU() {
-            navigator.clipboard.writeText("4530000800014980598503").then(() => {
-                showCopyToast("¡CBU copiado con éxito!");
-            }).catch(() => {
-                showCopyToast("CBU: 4530000800014980598503");
-            });
-        }
-
-        function showCopyToast(msg) {
-            let toast = document.getElementById('copyToast');
-            if (!toast) {
-                toast = document.createElement('div');
-                toast.id = 'copyToast';
-                toast.className = 'fixed top-5 left-1/2 -translate-x-1/2 z-[100] bg-brand-dark text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-2xl border border-emerald-400 flex items-center gap-2 transition-all duration-300 transform -translate-y-12 opacity-0 pointer-events-none';
-                toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i><span id="toastMsg"></span>`;
-                document.body.appendChild(toast);
-            }
-            document.getElementById('toastMsg').textContent = msg;
-            toast.classList.remove('-translate-y-12', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-4');
             setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('-translate-y-12', 'opacity-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-4');
             }, 2200);
         }
 
-        function formatPrice(amount) {
-            return new Intl.NumberFormat('es-AR', {
-                style: 'currency',
-                currency: 'ARS',
-                maximumFractionDigits: 0
-            }).format(amount);
-        }
-
-        function getCategoryLabel(cat) {
-            const labels = {
-                'tecnologia': 'Tecnología / Autos',
-                'juguetes': 'Juguetes / Niños',
-                'indumentaria': 'Indumentaria',
-                'hogar': 'Hogar / Accesorios'
-            };
-            return labels[cat] || 'General';
-        }
-
-        function toggleCartDrawer() {
-            const drawer = document.getElementById('cartDrawer');
-            const panel = drawer.querySelector('div:last-child');
-            const isOpen = !drawer.classList.contains('opacity-0');
-
-            if (isOpen) {
-                panel.classList.add('translate-x-full');
-                drawer.classList.add('opacity-0');
-                setTimeout(() => drawer.classList.add('pointer-events-none'), 300);
-            } else {
-                drawer.classList.remove('pointer-events-none');
-                drawer.classList.remove('opacity-0');
-                panel.classList.remove('translate-x-full');
-                renderCartDrawerItems();
-            }
-        }
-
-        function addToCart(productId, event = null) {
-            if (event) event.stopPropagation();
-            const qty = selectedQuantities[productId] || 1;
-            cart[productId] = (cart[productId] || 0) + qty;
-            updateCartUI();
-            renderProducts();
-        }
-
-        function removeFromCart(productId) {
-            delete cart[productId];
-            updateCartUI();
-            renderProducts();
-            renderCartDrawerItems();
-        }
-
-        function updateProductQtySelector(productId, delta, event) {
-            event.stopPropagation();
-            let current = cart[productId] || selectedQuantities[productId] || 1;
-            let next = current + delta;
-
-            if (cart[productId]) {
-                if (next <= 0) {
-                    delete cart[productId];
+        function copyText(text, successMsg) {
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
                 } else {
-                    cart[productId] = next;
+                    fallbackCopy(text, successMsg);
                 }
-            } else {
-                if (next < 1) next = 1;
-                selectedQuantities[productId] = next;
-            }
-            updateCartUI();
-            renderProducts();
-            renderCartDrawerItems();
-        }
-
-        function updateCartUI() {
-            const cartIds = Object.keys(cart);
-            let totalCount = 0;
-            let totalPrice = 0;
-
-            cartIds.forEach(id => {
-                const qty = cart[id];
-                const p = products.find(item => item.id == id);
-                if (p) {
-                    totalCount += qty;
-                    totalPrice += p.price * qty;
-                }
-            });
-
-            document.getElementById('headerCartCount').textContent = totalCount;
-            document.getElementById('floatCartBadge').textContent = totalCount;
-            document.getElementById('floatCartTotal').textContent = formatPrice(totalPrice);
-            document.getElementById('cartDrawerTotal').textContent = formatPrice(totalPrice);
-
-            const floatBar = document.getElementById('floatingCartBar');
-            if (totalCount > 0) {
-                floatBar.classList.remove('translate-y-32');
-            } else {
-                floatBar.classList.add('translate-y-32');
+            } catch (err) {
+                fallbackCopy(text, successMsg);
             }
         }
 
-        function renderCartDrawerItems() {
-            const container = document.getElementById('cartItemsContainer');
-            const cartIds = Object.keys(cart);
+        function fallbackCopy(text, successMsg) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(successMsg);
+        }
 
-            if (cartIds.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-12 text-brand-sub">
-                        <i class="fa-solid fa-cart-arrow-down text-4xl mb-3 text-brand-sand"></i>
-                        <p class="text-sm font-semibold">Tu carrito está vacío</p>
-                        <p class="text-xs mt-1">Explora los productos y agrégalos aquí.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = cartIds.map(id => {
-                const p = products.find(item => item.id == id);
-                if (!p) return '';
-                const qty = cart[id];
+        function renderCategories() {
+            const categories = ["Todos", ...new Set(initialProducts.map(p => p.category))];
+            const container = document.getElementById('categoryContainer');
+            container.innerHTML = categories.map(cat => {
+                const active = cat === selectedCategory;
                 return `
-                    <div class="flex items-center gap-3 p-3 bg-brand-cream/40 rounded-xl border border-brand-sand/60">
-                        <img src="${p.image}" class="w-12 h-12 object-contain rounded-lg bg-white p-1 border border-brand-sand/50" onerror="this.src='https://placehold.co/400x400/1b382b/ffffff?text=ABSHOP'">
-                        <div class="flex-grow min-w-0">
-                            <h4 class="text-xs font-bold text-brand-text truncate">${p.name}</h4>
-                            <p class="text-xs font-black text-brand-dark mt-0.5">${formatPrice(p.price)}</p>
-                        </div>
-                        <div class="flex items-center gap-1 bg-white rounded-lg border border-brand-sand px-1 py-0.5">
-                            <button onclick="updateProductQtySelector(${p.id}, -1, event)" class="w-5 h-5 text-xs font-bold text-brand-dark">-</button>
-                            <span class="w-5 text-center text-xs font-bold">${qty}</span>
-                            <button onclick="updateProductQtySelector(${p.id}, 1, event)" class="w-5 h-5 text-xs font-bold text-brand-dark">+</button>
-                        </div>
-                        <button onclick="removeFromCart(${p.id})" class="text-rose-500 hover:text-rose-700 p-1">
-                            <i class="fa-solid fa-trash-can text-xs"></i>
-                        </button>
-                    </div>
+                    <button onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+                            class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
+                                active
+                                    ? 'bg-brand-dark text-white shadow'
+                                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                            }">
+                        ${cat}
+                    </button>
                 `;
             }).join('');
         }
 
-        function prepareWhatsAppLink(sellerName, event) {
-            const cartIds = Object.keys(cart);
-            if (cartIds.length === 0) {
-                event.preventDefault();
-                alert('Agrega al menos un producto al carrito antes de hacer el pedido.');
-                return;
-            }
-
-            let message = `*¡Hola ${sellerName}! Quiero hacer el siguiente pedido de ABSHOP:*\n\n`;
-            let grandTotal = 0;
-
-            cartIds.forEach(id => {
-                const product = products.find(p => p.id == id);
-                if (product) {
-                    const qty = cart[id];
-                    const subtotal = product.price * qty;
-                    grandTotal += subtotal;
-                    message += `• *${product.name}*\n  Cantidad: ${qty} x ${formatPrice(product.price)} = *${formatPrice(subtotal)}*\n\n`;
-                }
-            });
-
-            message += `------------------------------\n`;
-            message += `*TOTAL DEL PEDIDO: ${formatPrice(grandTotal)}*\n`;
-            message += `*Método de Pago:* ${selectedPaymentMethod === 'transferencia' ? 'Transferencia Naranja X (Alias: ABSHOP. / CBU: 4530000800014980598503)' : 'Efectivo al retirar/contra entrega'}\n\n`;
-            message += `¿Tienen stock disponible para concretar la compra? Gracias!`;
-
-            const encodedMessage = encodeURIComponent(message);
-            const targetNumber = phoneNumbers[sellerName] || '5493512381832';
-            
-            const linkElement = event.currentTarget;
-            linkElement.href = `https://api.whatsapp.com/send?phone=${targetNumber}&text=${encodedMessage}`;
-        }
-
-        function renderCategoryPills() {
-            const categories = [
-                { id: 'all', label: 'Todos' },
-                { id: 'tecnologia', label: 'Tecnología / Autos' },
-                { id: 'hogar', label: 'Hogar' },
-                { id: 'juguetes', label: 'Juguetes' },
-                { id: 'indumentaria', label: 'Indumentaria' }
-            ];
-
-            const container = document.getElementById('categoryContainer');
-            if (container) {
-                container.innerHTML = categories.map(cat => `
-                    <button onclick="setCategory('${cat.id}')" 
-                            class="px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 border ${
-                                currentCategory === cat.id 
-                                ? 'bg-brand-dark text-white border-brand-dark shadow-sm' 
-                                : 'bg-white text-brand-sub border-brand-sand hover:bg-brand-cream/60'
-                            }">
-                        ${cat.label}
-                    </button>
-                `).join('');
-            }
-        }
-
-        function setCategory(catId) {
-            currentCategory = catId;
-            renderCategoryPills();
+        function selectCategory(cat) {
+            selectedCategory = cat;
+            renderCategories();
             renderProducts();
         }
 
-        function renderProducts() {
-            const grid = document.getElementById('productsGrid');
-            const counter = document.getElementById('productCounter');
-            const noResults = document.getElementById('noResults');
-
-            if (!grid) return;
-
-            const filtered = products.filter(p => {
-                const matchesCat = currentCategory === 'all' || p.category === currentCategory;
-                const matchesSearch = p.name.toLowerCase().includes(currentSearch.toLowerCase()) || 
-                                      (p.description && p.description.toLowerCase().includes(currentSearch.toLowerCase()));
-                return matchesCat && matchesSearch;
-            });
-
-            if (counter) counter.textContent = `Mostrando ${filtered.length} de ${products.length} productos`;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                if (noResults) noResults.classList.remove('hidden');
-                return;
-            }
-
-            if (noResults) noResults.classList.add('hidden');
-            grid.innerHTML = filtered.map(p => {
-                const inCartQty = cart[p.id] || 0;
-                const selectQty = inCartQty > 0 ? inCartQty : (selectedQuantities[p.id] || 1);
-
-                return `
-                <div class="bg-white rounded-2xl border border-brand-sand shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group cursor-pointer relative" onclick="openModal(${p.id})">
-
-                    <div class="relative bg-brand-cream/40 p-4 h-48 flex items-center justify-center overflow-hidden border-b border-brand-sand/50">
-                        <img src="${p.image}" alt="${p.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300 drop-shadow-sm" onerror="this.src='https://placehold.co/400x400/1b382b/ffffff?text=ABSHOP'">
-                        <span class="absolute top-2 left-2 px-2.5 py-0.5 bg-brand-dark/90 text-white text-[10px] uppercase font-semibold tracking-wider rounded-md backdrop-blur">
-                            ${p.categoryLabel || getCategoryLabel(p.category)}
-                        </span>
-                    </div>
-
-                    <div class="p-5 flex flex-col justify-between flex-grow">
-                        <div>
-                            <h3 class="font-bold text-brand-text text-base group-hover:text-brand-accent transition line-clamp-2 leading-snug">
-                                ${p.name}
-                            </h3>
-                            <p class="text-xs text-brand-sub mt-1.5 line-clamp-2">
-                                ${(p.description || '').replace(/\n/g, ' ')}
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-brand-sand/60 space-y-2" onclick="event.stopPropagation()">
-                            <div class="flex items-center justify-between">
-                                <span class="text-lg font-extrabold text-brand-dark">${formatPrice(p.price)}</span>
-                                ${inCartQty > 0 ? `<span class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full"><i class="fa-solid fa-check text-[10px]"></i> ${inCartQty} en carrito</span>` : ''}
-                            </div>
-
-                            <div class="flex items-center gap-1.5">
-                                <div class="flex items-center border border-brand-sand rounded-xl bg-brand-cream/40 h-9">
-                                    <button onclick="updateProductQtySelector(${p.id}, -1, event)" class="w-7 h-full flex items-center justify-center text-xs font-bold ${inCartQty === 1 ? 'text-rose-600 hover:bg-rose-100' : 'text-brand-dark hover:bg-brand-sand/50'} rounded-l-xl transition">
-                                        ${inCartQty === 1 ? '<i class="fa-solid fa-trash-can text-[10px]"></i>' : '-'}
-                                    </button>
-                                    <input type="text" id="qty-input-${p.id}" value="${selectQty}" readonly class="w-7 text-center text-xs font-bold bg-transparent text-brand-text focus:outline-none">
-                                    <button onclick="updateProductQtySelector(${p.id}, 1, event)" class="w-7 h-full flex items-center justify-center text-xs font-bold text-brand-dark hover:bg-brand-sand/50 rounded-r-xl transition">+</button>
-                                </div>
-
-                                ${inCartQty > 0 ? `
-                                    <button onclick="removeFromCart(${p.id})" class="flex-grow py-2 px-2 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold rounded-xl text-xs border border-rose-200 transition flex items-center justify-center gap-1 shadow-sm h-9">
-                                        <i class="fa-solid fa-trash-can text-[11px]"></i>
-                                        <span>Quitar</span>
-                                    </button>
-                                ` : `
-                                    <button onclick="addToCart(${p.id}, event)" class="flex-grow py-2 px-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm h-9">
-                                        <i class="fa-solid fa-cart-plus"></i>
-                                        <span>Agregar</span>
-                                    </button>
-                                `}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `}).join('');
-        }
-
-        function openModal(productId) {
-            const product = products.find(p => p.id === productId);
-            if (!product) return;
-
-            const modal = document.getElementById('productModal');
-            modal.dataset.activeId = productId;
-
-            document.getElementById('modalImage').src = product.image;
-            document.getElementById('modalTitle').textContent = product.name;
-            document.getElementById('modalPrice').textContent = formatPrice(product.price);
-            document.getElementById('modalCategory').textContent = product.categoryLabel || getCategoryLabel(product.category);
-            document.getElementById('modalDescription').textContent = product.description || 'Sin descripción disponible.';
-
-            document.getElementById('modalQtyInput').value = selectedQuantities[productId] || 1;
-            modal.classList.remove('hidden');
-        }
-
-        function closeModal(event = null) {
-            if (event && event.target !== event.currentTarget) return;
-            document.getElementById('productModal').classList.add('hidden');
-        }
-
-        function updateModalQty(delta) {
-            const input = document.getElementById('modalQtyInput');
-            let val = parseInt(input.value) || 1;
-            val = Math.max(1, val + delta);
-            input.value = val;
-
-            const activeId = document.getElementById('productModal').dataset.activeId;
-            if (activeId) {
-                selectedQuantities[activeId] = val;
-                const cardInput = document.getElementById(`qty-input-${activeId}`);
-                if (cardInput) cardInput.value = val;
-            }
-        }
-
-        function addModalToCart() {
-            const activeId = parseInt(document.getElementById('productModal').dataset.activeId);
-            if (activeId) {
-                const qty = parseInt(document.getElementById('modalQtyInput').value) || 1;
-                selectedQuantities[activeId] = qty;
-                addToCart(activeId);
-                closeModal();
-            }
-        }
-
         function clearSearchInput() {
-            const searchInput = document.getElementById('searchInput');
-            if (searchInput) searchInput.value = '';
-            currentSearch = '';
+            const input = document.getElementById('searchInput');
+            input.value = "";
+            searchQuery = "";
             document.getElementById('clearSearch').classList.add('hidden');
             renderProducts();
         }
 
         function resetFilters() {
-            currentCategory = 'all';
+            selectedCategory = "Todos";
             clearSearchInput();
-            renderCategoryPills();
+            renderCategories();
+            renderProducts();
         }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const noResults = document.getElementById('noResults');
+            const counter = document.getElementById('productCounter');
+
+            const filtered = initialProducts.filter(p => {
+                const matchesCat = selectedCategory === "Todos" || p.category === selectedCategory;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || p.description.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            counter.textContent = `Mostrando ${filtered.length} de ${initialProducts.length} productos`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            grid.innerHTML = filtered.map(p => {
+                const inCart = cart.find(item => item.id === p.id);
+                const qty = inCart ? inCart.quantity : 0;
+
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col overflow-hidden group">
+                        <div class="relative w-full py-3 px-4 flex items-center justify-center bg-slate-50 border-b border-slate-100">
+                            <img src="${p.image}" alt="${p.name}"
+                                 class="max-h-48 sm:max-h-56 w-auto max-w-full object-contain rounded-lg transition-transform duration-300"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/400x400/1b382b/ffffff?text=ABSHOP';">
+                            <span class="absolute top-2 left-2 bg-brand-dark/90 text-white text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full">
+                                ${p.category}
+                            </span>
+                        </div>
+
+                        <div class="p-3 flex flex-col flex-grow justify-between gap-2.5">
+                            <div>
+                                <h3 class="font-extrabold text-slate-800 text-xs sm:text-sm leading-snug">${p.name}</h3>
+                                <p class="text-[11px] text-slate-500 line-clamp-2 mt-1">${p.description}</p>
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-100 flex flex-col gap-2">
+                                <div>
+                                    <span class="text-[9px] text-slate-400 uppercase font-bold block">Mayorista</span>
+                                    <span class="text-sm sm:text-base font-black text-emerald-700">$${p.price.toLocaleString('es-AR')}</span>
+                                </div>
+
+                                ${qty === 0 ? `
+                                    <button onclick="addToCart(${p.id})"
+                                            class="w-full py-2 px-3 bg-brand-dark hover:bg-emerald-800 text-white text-[11px] font-extrabold rounded-xl shadow transition active:scale-95 flex items-center justify-center gap-1">
+                                        <i class="fa-solid fa-plus text-[10px]"></i>
+                                        <span>Agregar</span>
+                                    </button>
+                                ` : `
+                                    <div class="flex items-center justify-between gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                                        <button onclick="updateQty(${p.id}, -1)" class="w-6 h-6 bg-white rounded-lg text-slate-700 font-bold hover:bg-slate-200 flex items-center justify-center text-xs">-</button>
+                                        <span class="text-xs font-black px-1">${qty}</span>
+                                        <button onclick="updateQty(${p.id}, 1)" class="w-6 h-6 bg-brand-dark rounded-lg text-white font-bold hover:bg-emerald-800 flex items-center justify-center text-xs">+</button>
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function addToCart(id) {
+            const product = initialProducts.find(p => p.id === id);
+            if (!product) return;
+            const existing = cart.find(i => i.id === id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            updateCart();
+            renderProducts();
+            showToast(`Agregaste "${product.name}"`);
+        }
+
+        function updateQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCart();
+            renderProducts();
+        }
+
+        function updateCart() {
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+            document.getElementById('headerCartCount').textContent = totalCount;
+            document.getElementById('floatingCartBadge').textContent = totalCount;
+            document.getElementById('drawerCartCount').textContent = `${totalCount} ${totalCount === 1 ? 'producto' : 'productos'}`;
+            document.getElementById('cartTotal').textContent = `$${totalPrice.toLocaleString('es-AR')}`;
+
+            const emptyState = document.getElementById('cartEmptyState');
+            const itemsList = document.getElementById('cartItemsList');
+            const paymentSection = document.getElementById('paymentSection');
+            const cartFooter = document.getElementById('cartFooter');
+
+            if (cart.length === 0) {
+                emptyState.classList.remove('hidden');
+                itemsList.classList.add('hidden');
+                paymentSection.classList.add('hidden');
+                cartFooter.classList.add('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                itemsList.classList.remove('hidden');
+                paymentSection.classList.remove('hidden');
+                cartFooter.classList.remove('hidden');
+
+                itemsList.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200/80 rounded-2xl gap-2.5">
+                        <img src="${item.image}" alt="${item.name}" class="w-11 h-11 object-cover rounded-xl bg-white border flex-shrink-0">
+                        <div class="flex-grow min-w-0">
+                            <h4 class="text-xs font-bold text-slate-800 truncate">${item.name}</h4>
+                            <span class="text-xs text-emerald-700 font-extrabold">$${(item.price * item.quantity).toLocaleString('es-AR')}</span>
+                        </div>
+                        <div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200">
+                            <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 text-slate-600 font-bold hover:bg-slate-100 rounded">-</button>
+                            <span class="text-xs font-black px-1">${item.quantity}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 text-slate-600 font-bold hover:bg-slate-100 rounded">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            updateWhatsAppLinks(totalPrice);
+        }
+
+        function handlePaymentChange() {
+            const method = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'transfer';
+            const bankBox = document.getElementById('bankDetailsBox');
+            if (method === 'transfer') {
+                bankBox.classList.remove('hidden');
+            } else {
+                bankBox.classList.add('hidden');
+            }
+            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            updateWhatsAppLinks(totalPrice);
+        }
+
+        function updateWhatsAppLinks(totalPrice) {
+            const method = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'transfer';
+            const paymentLabel = method === 'transfer' ? 'Transferencia (Alias: ABSHOP.)' : 'Efectivo';
+
+            let msg = `*¡Hola! Quisiera hacer este pedido en ABSHOP:*\n\n`;
+            cart.forEach(item => {
+                msg += `• ${item.quantity}x ${item.name} - $${(item.price * item.quantity).toLocaleString('es-AR')}\n`;
+            });
+            msg += `\n*Total estimado:* $${totalPrice.toLocaleString('es-AR')}`;
+            msg += `\n*Pago:* ${paymentLabel}`;
+
+            const encoded = encodeURIComponent(msg);
+            document.getElementById('btnWhatsappAndy').href = `https://wa.me/${phoneNumbers.andy}?text=${encoded}`;
+            document.getElementById('btnWhatsappBenja').href = `https://wa.me/${phoneNumbers.benja}?text=${encoded}`;
+        }
+
+        function toggleCartDrawer() {
+            const backdrop = document.getElementById('cartBackdrop');
+            const drawer = document.getElementById('cartDrawer');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                backdrop.classList.remove('opacity-0', 'pointer-events-none');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('opacity-0', 'pointer-events-none');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearch');
+            if (searchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderProducts();
+        });
+
+        renderCategories();
+        renderProducts();
+        updateCart();
     </script>
 </body>
-</html>              
+</html>
